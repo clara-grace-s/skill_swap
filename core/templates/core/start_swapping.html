@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/registration.css' %}"> 
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center; margin-top: 40px;">Welcome Back</h2>
+
+        <div id="errorMessage" style="color: #FF7E67; text-align: center; display: none; margin-bottom: 15px; padding: 10px; border: 1px solid #FF7E67; border-radius: 5px; background-color: rgba(255, 126, 103, 0.1);">
+            <span id="errorText">Invalid credentials.</span>
+            <p style="margin-top: 5px; font-size: 0.9rem;">
+                New here? <a href="{% url 'register' %}" style="color: #0D9488; font-weight: bold;">Register here</a>
+            </p>
+        </div>
+
+        <form id="loginForm" method="POST">
+            {% csrf_token %} 
+            <table>
+                <tr>
+                    <td><label for="email">Email:</label></td>
+                    <td><input type="email" id="email" name="email" required placeholder="Enter your email"></td>
+                </tr>
+                <tr>
+                    <td><label for="password">Password:</label></td>
+                    <td>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        <div style="text-align: right; margin-top: 5px;">
+                            <a href="{% url 'password_reset_form' %}" style="font-size: 0.85rem; color: #0D9488; text-decoration: none; font-weight: bold;">Forgot Password?</a>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="submit-cell" style="text-align: center;">
+                        <input type="submit" value="Login" class="btn-primary" style="margin-top: 15px;">
+                        <p style="margin-top: 15px;">Don't have an account? <a href="{% url 'register' %}" style="color: #0D9488; font-weight: bold; text-decoration: none;">Register here</a></p>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <script src="{% static 'jss/registration.js' %}?v=1.1"></script>
+</body>
+</html>

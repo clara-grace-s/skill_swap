@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Skills for Exchange</title>
+    <link rel="stylesheet" href="{% static 'css/general css.css' %}">
+    <link rel="stylesheet" href="{% static 'css/skills.css' %}?v=2">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-content">
+            <h1 class="logo">SkillSwap</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'skills' %}" class="nav-link active">Browse Skills</a></li>
+                    <li><a href="{% url 'how' %}" class="nav-link">How It Works</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                    
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                        <li><a href="{% url 'logout' %}" class="nav-link logout-btn">Logout</a></li>
+                    {% else %}
+                        <li><a href="{% url 'register' %}" class="nav-link">Login / Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="skill-list-container">
+
+        <header class="page-header">
+            <h2>📚 Available Skill Exchange Categories</h2>
+            <p>Select a category to teach your expertise or find a mentor.</p>
+        </header>
+
+        <div class="skill-grid">
+            <div class="skill-box tech">
+                <h3>🖥️ Technology & Digital</h3>
+                <ul class="sub-skill-list">
+                    <li><a href="#" onclick="openSkillAction('Web Development')">Web Development</a></li>
+                    <li><a href="#" onclick="openSkillAction('Programming')">Programming</a></li>
+                    <li><a href="#" onclick="openSkillAction('Graphic Design')">Graphic Design</a></li>
+                    <li><a href="#" onclick="openSkillAction('App Development')">App Development</a></li>
+                    <li><a href="#" onclick="openSkillAction('Cybersecurity')">Cybersecurity</a></li>
+                    <li><a href="#" onclick="openSkillAction('Artificial Intelligence')">Artificial Intelligence</a></li>
+                    <li><a href="#" onclick="openSkillAction('Machine Learning')">Machine Learning</a></li>
+                    <li><a href="#" onclick="openSkillAction('Data Science')">Data Science</a></li>
+                    <li><a href="#" onclick="openSkillAction('Cloud Computing')">Cloud Computing</a></li>
+                    <li><a href="#" onclick="openSkillAction('Game Development')">Game Development</a></li>
+                </ul>
+            </div>
+
+            <div class="skill-box language">
+                <h3>🗣️ Languages & Communication</h3>
+                <ul class="sub-skill-list">
+                    
+                    <li><a href="#" onclick="openLanguageModal(event)">Languages</a></li>
+                    
+                    <li><a href="#" onclick="openSkillAction('Public Speaking')">Public Speaking</a></li>
+                    <li><a href="#" onclick="openSkillAction('Sign Language')">Basic Sign Language</a></li>
+                    <li><a href="#" onclick="openSkillAction('Content Writing')">Content Writing</a></li>
+                    <li><a href="#" onclick="openSkillAction('Creative Writing')">Creative Writing</a></li>
+                </ul>
+            </div>
+
+            <div class="skill-box art">
+                <h3>🎨 Creative Arts & Music</h3>
+                <ul class="sub-skill-list">
+                    <li><a href="#" onclick="openSkillAction('Music')">Music</a></li>
+                    <li><a href="#" onclick="openSkillAction('Visual Arts')">Visual Arts</a></li>
+                    <li><a href="#" onclick="openSkillAction('Photography')">Photography</a></li>
+                    <li><a href="#" onclick="openSkillAction('Video Editing')">Video Editing</a></li>
+                    <li><a href="#" onclick="openSkillAction('Animation')">Animation</a></li>
+                    <li><a href="#" onclick="openSkillAction('Drawing')">Drawing</a></li>
+                    <li><a href="#" onclick="openSkillAction('Painting')">Painting</a></li>
+                    <li><a href="#" onclick="openSkillAction('Dance')">Dance</a></li>
+                    <li><a href="#" onclick="openSkillAction('Singing')">Singing</a></li>
+                </ul>
+            </div>
+
+            <div class="skill-box life">
+                <h3>💼 Professional & Life Skills</h3>
+                <ul class="sub-skill-list">
+                    <li><a href="#" onclick="openSkillAction('Career Coaching')">Career Coaching</a></li>
+                    <li><a href="#" onclick="openSkillAction('Cooking')">Cooking</a></li>
+                    <li><a href="#" onclick="openSkillAction('DIY Skills')">Home Repair & DIY</a></li>
+                    <li><a href="#" onclick="openSkillAction('Fitness Training')">Fitness Training</a></li>
+                    <li><a href="#" onclick="openSkillAction('Yoga')">Yoga</a></li>
+                    <li><a href="#" onclick="openSkillAction('Meditation')">Meditation</a></li>
+                    <li><a href="#" onclick="openSkillAction('Resume Building')">Resume Building</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-nav center-nav">
+            <a href="{% url 'home' %}" class="nav-link">Back to Home</a>
+        </div>
+    </div>
+
+    <div id="languageSelectionModal" class="modal hidden-panel">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLanguageModal()">&times;</span>
+            
+            <div class="profile-intro">
+                <h2>🌍 Select a Language</h2>
+                <p>Which language would you like to exchange?</p>
+            </div>
+
+            <div class="language-grid">
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('English')">English</button>
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('Spanish')">Spanish</button>
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('French')">French</button>
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('German')">German</button>
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('Mandarin')">Mandarin</button>
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('Japanese')">Japanese</button>
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('Korean')">Korean</button>
+                <button class="btn-action flex-1" style="background: var(--surface-glass); color: var(--text-dark); border: 1px solid #ddd;" onclick="selectLanguage('Hindi')">Hindi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="skillModal" class="modal hidden-panel">
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <div class="profile-intro">
+                <h2 id="modalSkillName"></h2>
+                <p>What is your goal for this skill?</p>
+            </div>
+
+            <div class="modal-btn-group">
+                <button class="btn-action teach flex-1" onclick="showTeachForm()">I want to Teach</button>
+                <button class="btn-action learn flex-1" onclick="showTeachers()">I want to Learn</button>
+            </div>
+
+        </div>
+    </div>
+
+    {% csrf_token %}
+    
+    <script src="{% static 'jss/profile-logic.js' %}?v=3"></script>
+</body>
+</html>

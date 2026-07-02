@@ -1,0 +1,219 @@
+/* ========================================================================= 
+   1. GLOBAL VARIABLES & DESERT SKY GRADIENT THEME
+   ========================================================================= */
+:root {
+    /* Desert Sky Palette */
+    --sky-sand: #FFFBF5;          /* Soft Warm Sand - Background */
+    --sky-teal: #0D9488;          /* Deep Teal - Primary Action */
+    --sky-coral: #FF7E67;         /* Sunset Coral - Accent 1 */
+    --sky-violet: #7C3AED;        /* Modern Violet - Accent 2 */
+    --sky-slate: #475569;         /* Slate Blue-Grey - Neutral/Text */
+    
+    --surface: #FFFFFF;           
+    --border-warm: rgba(71, 85, 105, 0.15); 
+    
+    /* Gradient Accents */
+    --grad-primary: linear-gradient(135deg, var(--sky-teal) 0%, var(--sky-violet) 100%);
+    --grad-bg: linear-gradient(135deg, var(--sky-sand) 0%, #fcece4 50%, #f3e8ff 100%);
+}
+
+/* ========================================================================= 
+   2. BASE STYLES & BODY GRADIENT
+   ========================================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    /* Immersive Desert Sky Background */
+    background: var(--grad-bg);
+    background-attachment: fixed;
+    color: var(--sky-slate);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 92%;
+    max-width: 800px; 
+    margin: 60px auto;
+    background: var(--surface);
+    padding: 45px;
+    border-radius: 35px;
+    /* Sky-themed glow shadow */
+    box-shadow: 0 25px 50px rgba(71, 85, 105, 0.1), 
+                inset 0 -5px 15px rgba(255, 251, 245, 0.5); 
+}
+
+/* ========================================================================= 
+   3. FORM LAYOUT (Table)
+   ========================================================================= */
+#registrationForm table {
+    width: 100%;
+    border-collapse: separate; 
+    border-spacing: 0 14px; 
+}
+
+#registrationForm td {
+    background: var(--surface);
+    padding: 20px 24px;
+    border: 1px solid var(--border-warm);
+    transition: all 0.3s ease;
+}
+
+/* Label Side */
+#registrationForm td:first-child {
+    border-radius: 18px 0 0 18px;
+    border-right: none;
+    font-weight: 700;
+    color: var(--sky-teal);
+    width: 38%;
+    background: linear-gradient(to right, var(--sky-sand), #FFFFFF);
+}
+
+/* Input Side */
+#registrationForm td:last-child {
+    border-radius: 0 18px 18px 0;
+    border-left: none;
+}
+
+/* Row Hover Effect */
+#registrationForm tr:hover td {
+    border-color: var(--sky-coral);
+    background: #FFFDFB; 
+    box-shadow: 0 6px 15px rgba(255, 126, 103, 0.1);
+    transform: scale(1.01);
+}
+
+.section-header {
+    color: var(--sky-coral);
+    padding: 20px 0 8px 0;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 1rem;
+}
+
+/* ========================================================================= 
+   4. INPUTS, SELECTS, & TEXTAREA
+   ========================================================================= */
+input[type="text"], 
+input[type="email"], 
+input[type="tel"], 
+input[type="password"],
+input[type="date"], 
+select, 
+textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #F1F5F9;
+    border-radius: 12px;
+    background-color: #F8FAFC; 
+    color: var(--sky-slate);
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--sky-violet);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.1);
+}
+
+/* ========================================================================= 
+   5. DESERT SKY BUTTONS
+   ========================================================================= */
+.submit-cell {
+    text-align: center;
+    background: transparent !important; 
+    border: none !important;
+}
+
+input[type="submit"], .home-page-button {
+    display: inline-block;
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-weight: 800;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin: 20px 10px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+input[type="submit"] {
+    background: var(--grad-primary); /* Teal-to-Violet Gradient */
+    color: white;
+    box-shadow: 0 10px 25px rgba(13, 148, 136, 0.3);
+}
+
+.home-page-button {
+    background: var(--sky-sand);
+    color: var(--sky-slate) !important;
+    border: 2px solid var(--sky-slate);
+    box-shadow: 0 10px 20px rgba(71, 85, 105, 0.1);
+}
+
+input[type="submit"]:hover, .home-page-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    filter: brightness(1.05);
+}
+
+/* ========================================================================= 
+   6. NEUTRAL SLATE FOOTER
+   ========================================================================= */
+.main-footer {
+    background-color: var(--sky-slate); 
+    color: var(--sky-sand);                     
+    padding: 60px 0;                    
+    text-align: center;
+    margin-top: auto;                   
+    /* Sunset Coral accent line on top of footer */
+    border-top: 5px solid var(--sky-coral);
+}
+
+.main-footer p {
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+/* style.css */
+
+/* Centers the entire table on the page */
+table {
+    margin-left: auto;
+    margin-right: auto;
+    border-spacing: 10px;
+}
+
+/* Centers the heading */
+h2 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Centers the button and link text */
+.submit-cell {
+    text-align: center;
+    padding-top: 15px;
+}
+
+/* Optional: Style the button to make it look modern */
+.btn-primary {
+    padding: 8px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}

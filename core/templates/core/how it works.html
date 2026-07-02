@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/general css.css' %}">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-content">
+            <h1 class="logo">SkillSwap</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'skills' %}" class="nav-link">Browse Skills</a></li>
+                    <li><a href="{% url 'how' %}" class="nav-link active">How It Works</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                    
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                        <li><a href="{% url 'logout' %}" class="nav-link logout-btn">Logout</a></li>
+                    {% else %}
+                        <li><a href="{% url 'register' %}" class="nav-link">Login / Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="how-container">
+
+        <section class="how-header">
+            <h2>How SkillSwap Works</h2>
+            <p>Exchange knowledge, not money — grow together.</p>
+        </section>
+
+        <section class="bento-grid">
+
+            <div class="card">
+                <div class="content">
+                    <span class="number">01</span>
+                    <h3>Create Profile</h3>
+                    <p>Show what you can teach and </p>
+                      <p>  what you want to learn.</p>
+                </div>
+                <div class="card-icon">📝</div>
+            </div>
+
+            <div class="card">
+                <div class="content">
+                    <span class="number">02</span>
+                    <h3>Find Matches</h3>
+                    <p>Discover people with complementary skills.</p>
+                </div>
+                <div class="card-icon">🔍</div>
+            </div>
+
+            <div class="card">
+                <div class="content">
+                    <span class="number">03</span>
+                    <h3>Exchange Skills</h3>
+                    <p>Schedule sessions and earn skill credits.</p>
+                </div>
+                <div class="card-icon">🤝</div>
+            </div>
+
+            <div class="card">
+                <div class="content">
+                    <span class="number">04</span>
+                    <h3>Grow Together</h3>
+                    <p>Build trust, ratings, and long-term connections.</p>
+                </div>
+                <div class="card-icon">⭐</div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

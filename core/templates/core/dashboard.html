@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/general css.css' %}?v=12">
+</head>
+<body>
+    <header class="main-header">
+        <div class="nav-content">
+            <h1 class="logo">SkillSwap</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'skills' %}" class="nav-link">Browse Skills</a></li>
+                    <li><a href="{% url 'logout' %}" class="nav-link logout-btn">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container dashboard-main">
+        <div class="page-header dashboard-header">
+            <h2>👋 Welcome back, {{ user.first_name|default:user.username }}!</h2>
+            <p class="dashboard-subtitle">Manage your skill exchanges, track your learning, and update your profile.</p>
+        </div>
+
+        {% if pending_requests %}
+        <div class="bento-grid pending-section">
+            <div class="card pending-card">
+                <h3 class="pending-title">🔔 Pending Enrollment Requests</h3>
+                {% for req in pending_requests %}
+                <div class="request-item">
+                    <div class="request-info">
+                        <p class="request-text"><strong>{{ req.student.first_name }} {{ req.student.last_name }}</strong> wants to learn <strong>{{ req.mentor_course.skill_domain }}</strong>.</p>
+                        <p class="request-date">Requested on: {{ req.created_at|date:"M d, Y" }}</p>
+                    </div>
+                    <div class="request-actions">
+                        <a href="{% url 'manage_request' req.id 'accept' %}" class="btn-action teach">Accept</a>
+                        <a href="{% url 'manage_request' req.id 'decline' %}" class="btn-action logout-btn">Decline</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="bento-grid dashboard-top-row">
+            <div class="card profile-overview">
+                <h3>👤 My Profile</h3>
+                <div class="profile-details">
+                    <p><strong>Name:</strong> {{ user.get_full_name|default:user.username }}</p>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Member Since:</strong> {{ user.date_joined|date:"F Y" }}</p>
+                </div>
+            </div>
+            <div class="card quick-actions">
+                <h3>🚀 Quick Actions</h3>
+                <div class="action-buttons">
+                    <a href="{% url 'skills' %}" class="btn-action learn flex-1">Find a Mentor</a>
+                    <a href="{% url 'skills' %}" class="btn-action teach flex-1">Offer a Skill</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-grid">
+            <div class="card course-column">
+                <h3>👨‍🏫 Courses I Teach</h3>
+                {% if teaching_courses %}
+                    {% for course in teaching_courses %}
+                    <div class="mentor-card">
+                        <h4>{{ course.skill_domain }}</h4>
+                        <div class="course-info">
+                            <p><strong>Target:</strong> {{ course.target_audience }}</p>
+                            <p><strong>Duration:</strong> {{ course.course_duration }} ({{ course.hours_per_week }} hrs/wk)</p>
+                            <p><strong>Schedule:</strong> {{ course.available_slots }}</p>
+                            <p><strong>Status:</strong> <span class="status-active">Active</span></p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>You aren't offering any courses yet.</p>
+                        <a href="{% url 'skills' %}" class="btn-primary btn-small">Start Teaching</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="card course-column learning-column">
+                <h3>📚 Courses I'm Learning</h3>
+                {% if learning_courses %}
+                    {% for conn in learning_courses %}
+                    <div class="mentor-card active-learning">
+                        <h4>{{ conn.mentor_course.skill_domain }}</h4>
+                        <div class="course-info">
+                            <p><strong>Mentor:</strong> {{ conn.mentor_course.user_profile.first_name }} {{ conn.mentor_course.user_profile.last_name }}</p>
+                            <p><strong>Contact:</strong> <a href="mailto:{{ conn.mentor_course.user_profile.email }}">{{ conn.mentor_course.user_profile.email }}</a></p>
+                            <p><strong>Status:</strong> <span class="status-teal">{{ conn.status }}</span></p>
+                        </div>
+                        
+                        <button onclick="openFeedbackModal('{{ conn.mentor_course.id }}')" class="btn-primary btn-feedback" style="margin-top: 10px;">⭐ Leave Feedback</button>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>You haven't connected with a mentor yet.</p>
+                        <a href="{% url 'skills' %}" class="btn-primary btn-small">Find a Mentor</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <div id="feedbackModal" class="modal hidden-panel">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeFeedbackModal()">&times;</span>
+            <div class="profile-intro">
+                <h2>⭐ Rate Your Mentor</h2>
+                <p>How was your experience learning this skill?</p>
+            </div>
+
+            <form id="feedbackForm" onsubmit="submitFeedback(event)">
+                <input type="hidden" id="feedbackMentorId" name="mentor_id">
+                
+                <div class="form-grid">
+                    <label>Rating</label>
+                    <div class="star-rating" id="starRatingContainer">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" name="rating" id="selectedRatingValue" required>
+
+                    <label>Written Feedback</label>
+                    <textarea name="feedback" class="modal-form-input" rows="4" placeholder="What did you like about the lessons?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit-feedback" style="margin-top: 15px;">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'jss/home.js' %}?v=3"></script>
+</body>
+</html>

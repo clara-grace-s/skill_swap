@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Mentors | SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/general css.css' %}">
+</head>
+<body>
+    {% csrf_token %}
+
+    <header class="main-header">
+        <div class="nav-content">
+            <h1 class="logo">SkillSwap</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'skills' %}" class="nav-link">Back to Skills</a></li>
+                    <li><a href="{% url 'dashboard' %}" class="nav-link logout-btn">My Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container profile-wrapper" style="margin-top: 50px; margin-bottom: 80px;">
+        <div class="page-header">
+            <h2>Available Mentors for: <span id="skillDisplayName" style="color: var(--accent-violet);">Loading...</span></h2>
+            <p style="color: var(--neutral-slate); font-size: 1.1rem;">Browse verified experts ready to teach you.</p>
+        </div>
+
+        <div id="teacherResults" class="bento-grid" style="margin-top: 30px;">
+            <p style="text-align: center; width: 100%; color: var(--neutral-slate);">Searching database for mentors...</p>
+        </div>
+    </main>
+    
+    <script src="{% static 'jss/home.js' %}"></script>
+    <script src="{% static 'jss/learn.js' %}?v=999"></script>
+</body>
+</html>

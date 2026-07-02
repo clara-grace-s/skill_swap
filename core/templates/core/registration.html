@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | Skill Swap</title>
+    <link rel="stylesheet" href="{% static 'css/registration.css' %}"> 
+</head>
+<body>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-top: 40px;">Registration Form</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">
+            Join our community to exchange knowledge and master new skills.
+        </p>
+        
+        <form id="registrationForm" method="POST">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <td colspan="2"><h3 class="section-header">Personal Details</h3></td>
+                </tr>
+                <tr>
+                    <td><label for="fname">First Name:</label></td>
+                    <td><input type="text" id="fname" name="firstName" required placeholder="Your first name"></td>
+                </tr>
+                <tr>
+                    <td><label for="lname">Last Name:</label></td>
+                    <td><input type="text" id="lname" name="lastName" required placeholder="Your last name"></td>
+                </tr>
+                <tr>
+                    <td><label>Gender:</label></td>
+                    <td>
+                        <input type="radio" id="male" name="gender" value="Male" required>
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="Female">
+                        <label for="female" style="margin-right: 15px;">Female</label>
+                        <input type="radio" id="other" name="gender" value="Other">
+                        <label for="other">Other</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="dob">Date of Birth:</label></td>
+                    <td><input type="date" id="dob" name="dateOfBirth" required></td>
+                </tr>
+                <tr>
+                    <td><label for="age">Calculated Age:</label></td>
+                    <td><input type="text" id="age" name="age" readonly placeholder="Auto-calculated from DOB"></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2"><h3 class="section-header">Contact Information</h3></td>
+                </tr>
+                <tr>
+                    <td><label for="phone">Phone Number:</label></td>
+                    <td><input type="tel" id="phone" name="primaryPhone" pattern="[0-9]{10}" title="Please enter a 10 digit number" required placeholder="e.g. 9876543210"></td>
+                </tr>
+                <tr>
+                    <td><label for="email">Email Address:</label></td>
+                    <td><input type="email" id="email" name="primaryEmail" required placeholder="you@example.com"></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2"><h3 class="section-header">Account Security</h3></td>
+                </tr>
+                <tr>
+                    <td><label for="password">Password:</label></td>
+                    <td><input type="password" id="password" name="password" required placeholder="Min 8 characters"></td>
+                </tr>
+                <tr>
+                    <td><label for="confirm_password">Confirm Password:</label></td>
+                    <td><input type="password" id="confirm_password" name="confirm_password" required placeholder="Repeat your password"></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2"><h3 class="section-header">Professional Details</h3></td>
+                </tr>
+                <tr>
+                    <td><label for="qualification">Highest Qualification:</label></td>
+                    <td>
+                        <select id="qualification" name="qualification" required>
+                            <option value="">-- Select Your Degree --</option>
+                            <option value="HighSchool">High School</option>
+                            <option value="Bachelor">Bachelor's Degree</option>
+                            <option value="Master">Master's Degree</option>
+                            <option value="Doctoral">Doctoral Degree</option>
+                        </select>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td colspan="2" class="submit-cell">
+                        <input type="submit" value="Complete Registration" class="btn-primary">
+                        <a href="{% url 'home' %}" class="home-page-button">Cancel & Return Home</a>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; <span id="year"></span> Skill Swap Network. Empowering peer-to-peer learning.</p>
+    </footer>
+<script src="{% static 'jss/registration.js' %}?v=1.2"></script>
+</body>
+</html>

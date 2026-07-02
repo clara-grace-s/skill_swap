@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teach a Skill | SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/general css.css' %}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="nav-content">
+            <h1 class="logo">SkillSwap</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'skills' %}" class="nav-link">Back to Skills</a></li>
+                    <li><a href="{% url 'dashboard' %}" class="nav-link logout-btn">My Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container profile-wrapper" style="margin-top: 50px; margin-bottom: 80px;">
+        <div class="profile-card">
+            <div class="profile-intro" style="margin-bottom: 30px; text-align: center;">
+                <h2 style="color: var(--primary-teal); font-size: 2.2rem;">Teach: <span id="skillDisplayName">Loading...</span></h2>
+                <p style="color: var(--neutral-slate);">Create your mentor profile to start teaching students.</p>
+            </div>
+            
+            <div class="column">
+                <form id="teachForm" onsubmit="event.preventDefault(); submitTeachingProfile();">
+                    {% csrf_token %}
+                    
+                    <input type="hidden" id="skillDomain" name="skill_domain" value="">
+
+                    <div class="form-grid">
+                        <label>Full Name</label>
+                        <input type="text" id="teachName" value="{{ user.get_full_name|default:user.username }}" readonly class="modal-form-input" style="background-color: #f0f0f0; color: #777;">
+
+                        <label>Years of Experience</label>
+                        <input type="number" id="experience_years" name="experience_years" min="0" required placeholder="e.g., 5" class="modal-form-input">
+
+                        <label>Target Audience</label>
+                        <select id="target_audience" name="target_audience" required class="modal-form-input">
+                            <option value="Beginner">Beginners</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+
+                        <label>Max Participants</label>
+                        <input type="number" id="max_participants" name="max_participants" min="1" required placeholder="e.g., 10" class="modal-form-input">
+
+                        <label>Course Duration</label>
+                        <input type="text" id="course_duration" name="course_duration" required placeholder="e.g., 4 Weeks" class="modal-form-input">
+
+                        <label>Hours Per Week</label>
+                        <input type="number" id="hours_per_week" name="hours_per_week" min="1" required placeholder="e.g., 5" class="modal-form-input">
+
+                        <label>Available Slots</label>
+                        <input type="text" id="available_slots" name="available_slots" required placeholder="e.g., Mon/Wed 6:00 PM" class="modal-form-input">
+
+                        <label>Supporting Certificates / Syllabus (Optional)</label>
+                        <input type="file" id="syllabus_file" name="syllabus_file" accept=".pdf,.jpg,.png,.doc,.docx" class="modal-form-input">
+                    </div>
+
+                    <button type="submit" class="btn-submit btn-block-small" style="margin-top: 20px;">Publish Course</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+<script src="{% static 'jss/teach.js' %}?v=100"></script>
+</body>
+</html>

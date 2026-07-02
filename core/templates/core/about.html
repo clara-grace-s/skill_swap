@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About SkillSwap</title>
+    <link rel="stylesheet" href="{% static 'css/general css.css' %}?v=8">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-content">
+            <h1 class="logo">SkillSwap</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                    <li><a href="{% url 'skills' %}" class="nav-link">Browse Skills</a></li>
+                    <li><a href="{% url 'how' %}" class="nav-link">How It Works</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-link active">About</a></li>
+                    
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                        <li><a href="{% url 'logout' %}" class="nav-link logout-btn">Logout</a></li>
+                    {% else %}
+                        <li><a href="{% url 'register' %}" class="nav-link">Login / Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="about-container">
+
+        <header class="page-header">
+            <h2>🌟 About SkillSwap</h2>
+            <p>A community-driven platform where skills are shared, not sold.</p>
+        </header>
+
+        <section class="about-grid">
+
+            <div class="about-card coral">
+                <h2>💡 Core Concept</h2>
+                <ul>
+                    <li>🔁 Direct peer-to-peer knowledge exchange</li>
+                    <li>💸 Learn new skills with zero financial cost</li>
+                    <li>🤝 Empowering a community of lifelong learners</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h2>🛠️ Platform Features</h2>
+                <ul>
+                    <li>🎯 Browse experts by specific skill categories</li>
+                    <li>📚 Dual "Teach & Learn" personalized dashboard</li>
+                    <li>📨 Seamless enrollment and connection requests</li>
+                    <li>📄 View mentor availability and course syllabuses</li>
+                </ul>
+            </div>
+
+            <div class="about-card violet">
+                <h2>✨ Why SkillSwap?</h2>
+                <ul>
+                    <li>🌍 Connect directly with real people</li>
+                    <li>🧠 Gain practical, real-world experience</li>
+                    <li>🎓 Teach what you know, learn what you don't</li>
+                    <li>🌱 Grow your personal and professional network</li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+</body>
+</html>
